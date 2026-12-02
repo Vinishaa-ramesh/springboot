@@ -15,6 +15,12 @@ public class UserInfoResponse {
         this.roles = roles;
     }
 
+    public UserInfoResponse(Long id, String userName, List<String> roles) {
+        this.userName = userName;
+        this.roles = roles;
+        this.id = id;
+    }
+
     public String getJwtToken() {
         return jwtToken;
     }

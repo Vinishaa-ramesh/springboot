@@ -18,7 +18,7 @@ import java.io.IOException;
 @Component
 public class AuthTokenFilter extends OncePerRequestFilter {
     @Autowired
-    private JwtUtils jwtUtils;
+    private JwtUtilsCookie jwtUtils;
     @Autowired
     private UserDetailsServiceImpl userDetailsService;
     @Override
@@ -46,7 +46,7 @@ public class AuthTokenFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
     private String parseJwt(HttpServletRequest request) {
-        String jwt = jwtUtils.getJwtFromHeader(request);
+        String jwt = jwtUtils.getJwtFromCookies(request);
         logger.debug("JWT from Header: " + jwt);
         return jwt;
     }
